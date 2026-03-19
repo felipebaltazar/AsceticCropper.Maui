@@ -1,8 +1,5 @@
-﻿using System;
-using FFImageLoading.Transformations;
-using Microsoft.Maui.Controls.Shapes;
+﻿using FFImageLoading.Transformations;
 using FFImageLoading.Work;
-
 
 #if ANDROID
 using Android.Graphics;
@@ -73,12 +70,12 @@ public class CropTransformation : TransformationBase, ICropTransformation
 
     public CropTransformation()
     { }
-
-    protected override Bitmap Transform(Bitmap sourceBitmap, string path, FFImageLoading.Work.ImageSource source, bool isPlaceholder, string key)
+    
+    protected override Bitmap Transform(Bitmap sourceBitmap, string path, ImageSourceType source, bool isPlaceholder, string key)
     {
         return ToCropped(sourceBitmap, XOffsetFactor, YOffsetFactor, WidthFactor, HeightFactor);
     }
-
+    
     public static Android.Graphics.Bitmap ToCropped(Android.Graphics.Bitmap source, double xOffset, double yOffset, double widthFactor, double heightFactor)
     {
         var config = source.GetConfig();
@@ -129,12 +126,12 @@ public class CropTransformation : TransformationBase, ICropTransformation
             XOffsetFactor, YOffsetFactor, WidthFactor, HeightFactor);
         }
     }
-
-    protected override UIImage Transform(UIImage sourceBitmap, string path, FFImageLoading.Work.ImageSource source, bool isPlaceholder, string key)
+    
+    protected override UIImage Transform(UIImage sourceBitmap, string path, ImageSourceType source, bool isPlaceholder, string key)
     {
         return ToCropped(sourceBitmap, XOffsetFactor, YOffsetFactor, WidthFactor, HeightFactor);
     }
-
+    
     public static UIImage ToCropped(UIImage image, double XOffsetFactor, double YOffsetFactor, double WidthFactor, double HeightFactor)
     {
         if (image == null)
