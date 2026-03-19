@@ -1,7 +1,6 @@
+using FFImageLoading;
 using FFImageLoading.Maui;
 using FFImageLoading.Work;
-using FFImageLoading;
-using Microsoft.Maui.Controls;
 using ImageSource = Microsoft.Maui.Controls.ImageSource;
 
 namespace Maui.AsceticCropper;
@@ -380,15 +379,6 @@ public partial class ImageCropperView : Grid
     /// <param name="maxHeight">Max height.</param>
     public Task<Stream> GetImageAsJpegAsync(int quality = 90, int maxWidth = 0, int maxHeight = 0)
     {
-#if IOS
-	    var imageService = this.FindMauiContext()
-                .Services
-                .GetRequiredService<IImageService<UIKit.UIImage>>();
-#else 
-        var imageService = this.FindMauiContext()
-            .Services
-            .GetRequiredService<IImageService<FFImageLoading.Drawables.SelfDisposingBitmapDrawable>>();
-#endif
         TaskParameter task = null;
 
         if (PhotoSource is FileImageSource file)
@@ -397,20 +387,20 @@ public partial class ImageCropperView : Grid
             if (file.File.Split('/').Length == 1)
             {
                 // Here we when resource file used.
-                task = imageService.LoadCompiledResource(file.File);
+                task = ImageService.Instance.LoadCompiledResource(file.File);
             }
             else
             {
-                task = imageService.LoadFile(file.File);
+                task = ImageService.Instance.LoadFile(file.File);
             }
         }
         else if (PhotoSource is StreamImageSource stream)
         {
-            task = imageService.LoadStream(stream.Stream);
+            task = ImageService.Instance.LoadStream(stream.Stream);
         }
         else if (PhotoSource is UriImageSource uri)
         {
-            task = imageService.LoadUrl(uri.Uri.OriginalString);
+            task = ImageService.Instance.LoadUrl(uri.Uri.OriginalString);
         }
 
         var transformations = new List<ITransformation>();
@@ -434,6 +424,6 @@ public partial class ImageCropperView : Grid
             .WithCache(FFImageLoading.Cache.CacheType.Disk)
             .Transform(transformations)
             .DownSample(maxWidth, maxHeight)
-            .AsJPGStreamAsync(imageService, quality);
+            .AsJPGStreamAsync(ImageService.Instance, quality);
     }
 }
